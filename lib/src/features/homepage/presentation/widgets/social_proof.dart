@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:tfbc/src/core/ui/ui.dart';
 import 'package:tfbc/src/core/utils/responsive.dart';
 import 'package:tfbc/src/features/homepage/domain/testimonial.dart';
+import 'package:tfbc/src/features/homepage/presentation/widgets/animated_circle.dart';
+import 'package:tfbc/src/features/homepage/presentation/widgets/image_clipper.dart';
 
 class SocialProof extends StatefulWidget {
   const SocialProof({super.key});
@@ -10,23 +12,12 @@ class SocialProof extends StatefulWidget {
   State<SocialProof> createState() => _SocialProofState();
 }
 
-class _SocialProofState extends State<SocialProof>
-    with TickerProviderStateMixin {
-  late AnimationController circleScaleController;
-  late Animation<double> circleScaleAnimation;
+class _SocialProofState extends State<SocialProof> {
   late final List<Testimonial> testimonials;
 
   @override
   void initState() {
     super.initState();
-
-    circleScaleController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 3500),
-    )..repeat(reverse: true);
-    circleScaleAnimation = Tween<double>(begin: 1.0, end: 1.8).animate(
-      CurvedAnimation(parent: circleScaleController, curve: Curves.easeInOut),
-    );
 
     testimonials = [
       Testimonial(
@@ -54,29 +45,13 @@ class _SocialProofState extends State<SocialProof>
   }
 
   @override
-  void dispose() {
-    circleScaleController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.background,
+      color: Colors.white,
       child: Stack(
         children: [
-          ScaleTransition(
-            scale: circleScaleAnimation,
-            child: Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.tertiary.withValues(alpha: 0.1),
-              ),
-            ),
-          ),
+          const AnimatedCircle(filled: false),
           Align(
             alignment: Alignment.topCenter,
             child: Column(
@@ -88,8 +63,8 @@ class _SocialProofState extends State<SocialProof>
                     children: [
                       TextSpan(text: "Proof in the "),
                       TextSpan(
-                        text: "Code",
-                        style: TextStyle(color: AppColors.tertiary),
+                        text: "<Code/>",
+                        style: TextStyle(color: AppColors.primary),
                       ),
                     ],
                   ),
@@ -108,12 +83,20 @@ class _SocialProofState extends State<SocialProof>
                   ),
                 ),
                 SizedBox(height: Spacings.xxxl(context)),
-                Container(
+                SizedBox(
                   width: 800,
-                  height: 400,
-                  decoration: BoxDecoration(
-                    color: AppColors.tertiary.withValues(alpha: 0.8),
-                    borderRadius: BorderRadius.circular(20),
+                  child: Row(
+                    children: [
+                      ClipPath(
+                        clipper: ImageClipper(),
+                        child: Image.asset(
+                          "assets/images/man.jpg",
+                          width: 250,
+                          height: 250,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    ],
                   ),
                 ),
               ],
@@ -124,3 +107,5 @@ class _SocialProofState extends State<SocialProof>
     );
   }
 }
+
+
