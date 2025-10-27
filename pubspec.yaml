@@ -12,13 +12,15 @@ dependencies:
   flutter:
     sdk: flutter
 
-
+  animated_switcher_plus:
 
   flex_color_scheme:
   flutter_animate:
   flutter_riverpod:
 
   go_router:
+
+  heroicons_flutter:
 
   responsive_framework:
 

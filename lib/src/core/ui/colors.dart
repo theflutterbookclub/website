@@ -7,7 +7,7 @@ class AppColors {
 
   static const Color tertiary = Color(0xFF006FA8);
 
-  static const Color background = Color(0xFFCEF6FF);
+  static const Color background = Color(0xFFE5F5FA);
 
   static const Color outline = Color(0xFF374955);
 

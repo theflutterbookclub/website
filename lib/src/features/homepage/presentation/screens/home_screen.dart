@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tfbc/src/features/homepage/presentation/widgets/footer.dart';
 import 'package:tfbc/src/features/homepage/presentation/widgets/how_it_works.dart';
-import 'package:tfbc/src/features/homepage/presentation/widgets/social_proof.dart';
+import 'package:tfbc/src/features/homepage/presentation/widgets/social_proof/social_proof.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

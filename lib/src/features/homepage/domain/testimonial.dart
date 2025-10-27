@@ -10,4 +10,14 @@ class Testimonial {
     required this.position,
     required this.quote,
   });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Testimonial &&
+          runtimeType == other.runtimeType &&
+          quote == other.quote;
+
+  @override
+  int get hashCode => quote.hashCode;
 }
